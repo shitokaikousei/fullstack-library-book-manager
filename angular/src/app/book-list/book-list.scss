@@ -1,0 +1,54 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.25rem;
+  margin: 0 auto;
+  max-width: 1180px;
+  padding: 2rem;
+}
+
+.book-card {
+  min-height: 180px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at top right, rgba(44, 107, 237, 0.16), transparent 34%),
+    linear-gradient(160deg, #ffffff, #f4f8ff);
+  box-shadow: 0 18px 45px rgba(32, 55, 91, 0.16);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+
+  &:hover {
+    cursor: pointer;
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(32, 55, 91, 0.24);
+  }
+}
+
+mat-card-header {
+  padding: 1.5rem;
+}
+
+mat-card-title {
+  color: #12223a;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+mat-card-subtitle {
+  margin-top: 0.5rem;
+  color: #58708f;
+  line-height: 1.45;
+}
+
+@media (max-width: 720px) {
+  .book-grid {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+}

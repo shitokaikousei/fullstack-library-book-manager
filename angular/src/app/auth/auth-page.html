@@ -1,0 +1,93 @@
+<main class="auth-page">
+  <section class="auth-panel">
+    <div class="brand">
+      <p>Bibliothek</p>
+      <h1>{{ mode() === 'login' ? 'Anmelden' : 'Registrieren' }}</h1>
+    </div>
+
+    <div class="mode-switch" role="tablist" aria-label="Anmeldebereich">
+      <button type="button" [class.active]="mode() === 'login'" (click)="setMode('login')">
+        Login
+      </button>
+      <button type="button" [class.active]="mode() === 'register'" (click)="setMode('register')">
+        Registrierung
+      </button>
+    </div>
+
+    <form (ngSubmit)="submit()" class="auth-form">
+      <label>
+        Benutzername
+        <input
+          name="username"
+          type="text"
+          autocomplete="username"
+          required
+          [ngModel]="username()"
+          (ngModelChange)="username.set($event)"
+        />
+      </label>
+
+      <label>
+        Passwort
+        <span class="password-field">
+          <input
+            name="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            autocomplete="current-password"
+            required
+            [ngModel]="password()"
+            (ngModelChange)="password.set($event)"
+          />
+          <button
+            type="button"
+            class="password-toggle"
+            [attr.aria-label]="showPassword() ? 'Passwort verbergen' : 'Passwort anzeigen'"
+            (click)="togglePasswordVisibility()"
+          >
+            {{ showPassword() ? 'visibility_off' : 'visibility' }}
+          </button>
+        </span>
+      </label>
+
+      @if (mode() === 'register') {
+        <label>
+          Passwort wiederholen
+          <span class="password-field">
+            <input
+              name="confirmPassword"
+              [type]="showPassword() ? 'text' : 'password'"
+              autocomplete="new-password"
+              required
+              [ngModel]="confirmPassword()"
+              (ngModelChange)="confirmPassword.set($event)"
+            />
+            <button
+              type="button"
+              class="password-toggle"
+              [attr.aria-label]="showPassword() ? 'Passwort verbergen' : 'Passwort anzeigen'"
+              (click)="togglePasswordVisibility()"
+            >
+              {{ showPassword() ? 'visibility_off' : 'visibility' }}
+            </button>
+          </span>
+        </label>
+
+        <label>
+          Kontotyp
+          <select name="role" [ngModel]="role()" (ngModelChange)="role.set($event)">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+        </label>
+      }
+
+      @if (errorMessage()) {
+        <p class="error">{{ errorMessage() }}</p>
+      }
+
+      <button class="submit-button" type="submit" [disabled]="isLoading()">
+        {{ isLoading() ? 'Bitte warten...' : mode() === 'login' ? 'Einloggen' : 'Konto erstellen' }}
+      </button>
+    </form>
+  </section>
+</main>

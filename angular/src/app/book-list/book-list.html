@@ -1,0 +1,10 @@
+<div class="book-grid">
+  @for (book of books; track book.id) {
+    <mat-card class="book-card" appearance="outlined" (click)="searchBook(book.title)">
+      <mat-card-header>
+        <mat-card-title>{{ book.title }}</mat-card-title>
+        <mat-card-subtitle>{{ book.subtitle }}</mat-card-subtitle>
+      </mat-card-header>
+    </mat-card>
+  }
+</div>

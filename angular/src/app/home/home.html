@@ -1,0 +1,146 @@
+<div class="header">
+  <div class="header-content">
+    <div class="header-title">
+      <h2>Hoang Minh Nguyen Library Project</h2>
+    </div>
+    <button class="logout-button" type="button" (click)="logout()" aria-label="Logout">
+      <mat-icon>logout</mat-icon>
+      <span>Logout</span>
+    </button>
+  </div>
+</div>
+
+<div class="container">
+  @if (errorMessage()) {
+    <div class="load-error">{{ errorMessage() }}</div>
+  }
+
+  <div class="bookstores">
+    @for (bookstore of bookstores(); track bookstore.id) {
+      <mat-card
+        class="bookstore-card"
+        [class.selected]="selectedBookstoreId() === bookstore.id"
+        (click)="selectBookstore(bookstore.id)"
+      >
+        <mat-icon>
+          @switch (bookstore.name) {
+            @case ('Gut Bookstore') {
+              storefront
+            }
+            @case ('Bibliothek') {
+              local_library
+            }
+            @case ('Big Books') {
+              menu_book
+            }
+            @case ('Amazon Books') {
+              auto_stories
+            }
+            @default {
+              store
+            }
+          }
+        </mat-icon>
+        <span>{{ bookstore.name }}</span>
+      </mat-card>
+    }
+  </div>
+  <div class="book-list-title">
+    <p>{{ selectedBookstoreName() }}</p>
+    @if (selectedBookstoreId() !== null) {
+      <button class="show-all-button" type="button" (click)="showAllBooks()">Alle anzeigen</button>
+    }
+  </div>
+
+  @if (isAdmin()) {
+    <section class="admin-panel">
+      <div class="admin-panel-header">
+        <mat-icon>admin_panel_settings</mat-icon>
+        <h3>Admin-Verwaltung</h3>
+      </div>
+
+      @if (selectedBookstoreId() === null) {
+        <form class="admin-form" (ngSubmit)="createBook()">
+          <label>
+            Titel
+            <input
+              name="newBookTitle"
+              type="text"
+              required
+              [ngModel]="newBookTitle()"
+              (ngModelChange)="newBookTitle.set($event)"
+            />
+          </label>
+          <label>
+            Untertitel
+            <input
+              name="newBookSubtitle"
+              type="text"
+              required
+              [ngModel]="newBookSubtitle()"
+              (ngModelChange)="newBookSubtitle.set($event)"
+            />
+          </label>
+          <button class="admin-action" type="submit">
+            <mat-icon>add</mat-icon>
+            <span>Buch hinzufügen</span>
+          </button>
+        </form>
+
+        <div class="admin-book-list">
+          @for (book of selectedBooks(); track book.id) {
+            <div class="admin-book-row">
+              <span>{{ book.title }}</span>
+              <button type="button" class="danger-action" (click)="deleteBook(book.id)">
+                <mat-icon>delete</mat-icon>
+                <span>Löschen</span>
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="admin-form">
+          <label>
+            Buch aus dem Bestand
+            <select
+              name="selectedBookToAdd"
+              [ngModel]="selectedBookToAddId()"
+              (ngModelChange)="selectedBookToAddId.set($event ? +$event : null)"
+            >
+              <option [ngValue]="null">Bitte auswählen</option>
+              @for (book of booksAvailableForSelectedBookstore(); track book.id) {
+                <option [ngValue]="book.id">{{ book.title }}</option>
+              }
+            </select>
+          </label>
+          <button class="admin-action" type="button" (click)="addSelectedBookToBookstore()">
+            <mat-icon>playlist_add</mat-icon>
+            <span>Zur Buchhandlung hinzufügen</span>
+          </button>
+        </div>
+
+        <div class="admin-book-list">
+          @for (book of selectedBooks(); track book.id) {
+            <div class="admin-book-row">
+              <span>{{ book.title }}</span>
+              <button
+                type="button"
+                class="danger-action"
+                (click)="removeBookFromBookstore(book.id)"
+              >
+                <mat-icon>remove_circle</mat-icon>
+                <span>Entfernen</span>
+              </button>
+            </div>
+          }
+        </div>
+      }
+
+      @if (adminMessage()) {
+        <p class="admin-message">{{ adminMessage() }}</p>
+      }
+    </section>
+  }
+
+  <app-book-list [books]="selectedBooks()"></app-book-list>
+</div>
